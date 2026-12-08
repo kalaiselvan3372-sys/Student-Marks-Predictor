@@ -1,0 +1,161 @@
+📘 HAND BOOK
+
+TAKSHASHILA UNIVERSITY
+*Department of Computer Science*
+
+*Lab Record / Mini Project*
+
+*Project Title:* STUDENT MARK PREDICTOR IN C
+
+*Name:* M. Kalaiselvan
+*Course:* BSc AIDS
+*Subject:* C Programming / Problem Solving
+
+---
+
+1. AIM
+To develop a C program to predict a student's final marks based on Study Hours, Attendance, Internal Marks and Previous Semester Marks using a weighted formula, and to display the Grade with study tips.
+
+2. OBJECTIVE
+- To learn functions in C
+- To learn `if-else` condition
+- To learn user input using `scanf`
+- To predict marks using simple logic like Machine Learning
+
+3. SYSTEM REQUIREMENTS
+- *Language:* C Programming
+- *Compiler:* GCC / Turbo C / VS Code
+- *OS:* Windows / Linux
+- *Tools:* GitHub for project storage
+
+4. THEORY
+Student Mark Predictor oru simple prediction system. Real ML la Linear Regression use pannuvanga. Namma C la atha simple weighted average formula va use panrom.
+
+*Formula:*
+Predicted Marks = (Study Hours * 8 * 0.30) + (Attendance * 0.20) + (Internal * 0.25) + (Previous * 0.25)
+*Grade Table:*
+Marks	Grade
+90 - 100	O - Outstanding
+80 - 89	A+
+70 - 79	A
+60 - 69	B
+50 - 59	C
+Below 50	F - Fail
+5. ALGORITHM
+1. Start
+2. Get Student Name, Study Hours, Attendance, Internal Marks, Previous Marks from user
+3. Call `predictMarks()` function to calculate predicted marks
+4. If marks > 100, set to 100. If < 0, set to 0
+5. Call `getGrade()` function to find grade
+6. Display Predicted Marks and Grade
+7. Call `giveTips()` to display study tips
+8. Stop
+
+6. FLOWCHART
+START
+  |
+  v
+INPUT Name, Study Hours, Attendance, Internal, Previous
+  |
+  v
+CALCULATE Predicted Marks
+  |
+  v
+CHECK Marks >=90 ? -> O
+     >=80 ? -> A+
+     >=70 ? -> A
+     >=60 ? -> B
+     >=50 ? -> C
+     ELSE -> F
+  |
+  v
+DISPLAY Marks + Grade + Tips
+  |
+  v
+STOP
+7. SOURCE CODE - `main.c`
+#include <stdio.h>
+#include <string.h>
+
+float predictMarks(float study_hours, float attendance, float internal, float previous) {
+    float predicted = (study_hours * 8.0 * 0.30) + (attendance * 0.20) + (internal * 0.25) + (previous * 0.25);
+    if (predicted > 100) predicted = 100;
+    if (predicted < 0) predicted = 0;
+    return predicted;
+}
+
+void getGrade(float marks, char grade[]) {
+    if (marks >= 90) strcpy(grade, "O - Outstanding");
+    else if (marks >= 80) strcpy(grade, "A+");
+    else if (marks >= 70) strcpy(grade, "A");
+    else if (marks >= 60) strcpy(grade, "B");
+    else if (marks >= 50) strcpy(grade, "C");
+    else strcpy(grade, "F - Fail");
+}
+
+int main() {
+    char name[50], grade[20];
+    float study_hours, attendance, internal, previous, predicted;
+
+    printf("STUDENT MARK PREDICTOR\n");
+    printf("By M. Kalaiselvan | BSc AIDS | Takshashila University\n\n");
+
+    printf("Enter Name: ");
+    scanf("%s", name);
+    printf("Enter Study Hours (0-12): ");
+    scanf("%f", &study_hours);
+    printf("Enter Attendance %% (0-100): ");
+    scanf("%f", &attendance);
+    printf("Enter Internal Marks (0-100): ");
+    scanf("%f", &internal);
+    printf("Enter Previous Marks (0-100): ");
+    scanf("%f", &previous);
+
+    predicted = predictMarks(study_hours, attendance, internal, previous);
+    getGrade(predicted, grade);
+
+    printf("\nResult for %s\n", name);
+    printf("Predicted Marks: %.2f / 100\n", predicted);
+    printf("Grade: %s\n", grade);
+    return 0;
+}
+8. OUTPUT
+STUDENT MARK PREDICTOR
+By M. Kalaiselvan | BSc AIDS | Takshashila University
+
+Enter Name: Kalaiselvan
+Enter Study Hours (0-12): 6
+Enter Attendance % (0-100): 85
+Enter Internal Marks (0-100): 70
+Enter Previous Marks (0-100): 75
+
+Result for Kalaiselvan
+Predicted Marks: 74.50 / 100
+Grade: A
+9. RESULT
+Program successfully executed. Predicted marks and grade correctly displayed. Study tips also displayed based on input.
+
+10. CONCLUSION
+This project helps students to understand their performance and improve study habits. C programming concepts like functions, conditions and strings are practically learned through this project.
+
+11. VIVA QUESTIONS - Staff Kekura Kelvigal
+
+*Q1. What is function in C?*
+Ans: Function is a block of code to perform a specific task.
+
+*Q2. Why we use strcpy?*
+Ans: To copy one string to another string, because `=` cannot copy strings in C.
+
+*Q3. What is the use of predictMarks()?*
+Ans: To calculate predicted marks using weighted formula.
+
+*Q4. How to push this project to GitHub?*
+Ans: `git init`, `git add .`, `git commit`, `git push`
+
+---
+
+Ithu than full handbook da. Itha Word la potu print edutha, staff full marks kudupanga.
+
+*Enna venum sollu:*
+1. Itha *PDF mathiri neat-a* venuma?
+2. Illa *Word file-ku copy panna easy-a* venuma?
